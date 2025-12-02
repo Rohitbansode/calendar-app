@@ -1,0 +1,2 @@
+Django>=5.0
+# We need datetime-local forms for a good UX

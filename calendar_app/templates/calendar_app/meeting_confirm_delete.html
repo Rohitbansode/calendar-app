@@ -1,0 +1,19 @@
+{% extends "calendar_app/base.html" %}
+{% block title %}Confirm Delete Meeting{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 bg-danger-subtle border-danger">
+            <h2 class="text-danger mb-4">Confirm Deletion</h2>
+            <p class="text-light">Are you sure you want to delete the meeting: <strong>"{{ object.title }}"</strong>?</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-danger me-2">Yes, Delete</button>
+                    <a href="{% url 'calendar' %}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
